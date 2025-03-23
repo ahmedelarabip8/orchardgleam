@@ -1,0 +1,12 @@
+from datetime import date
+
+
+GENERACIONES = ((1945, "silenciosa"), (1964, "baby boom"),
+                (1980, "X"), (1996, "millennial"), (2012, "Z"))
+
+
+def edad(nacimiento, hoy=None):
+    """Devuelve los anos cumplidos en la fecha dada."""
+    hoy = hoy or date.today()
+    aun_no = (hoy.month, hoy.day) < (nacimiento.month, nacimiento.day)
+    return hoy.year - nacimiento.year - aun_no
