@@ -1,0 +1,11 @@
+[project]
+name = "orchardgleam"
+version = "0.1.0"
+description = "Calcula edades, cumpleanos y tramos desde fechas de nacimiento"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+keywords = ["edad", "cumpleanos", "fechas", "tramos", "generacion"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
