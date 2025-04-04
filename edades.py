@@ -7,6 +7,8 @@ GENERACIONES = ((1945, "silenciosa"), (1964, "baby boom"),
 
 def edad(nacimiento, hoy=None):
     """Devuelve los anos cumplidos en la fecha dada."""
+    if hoy is not None and hoy < nacimiento:
+        raise ValueError("hoy no puede ir antes del nacimiento")
     hoy = hoy or date.today()
     aun_no = (hoy.month, hoy.day) < (nacimiento.month, nacimiento.day)
     return hoy.year - nacimiento.year - aun_no
