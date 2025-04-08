@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 
-from edades import edad
+from edades import cumple_proximo, edad
 
 
 def test_edad():
@@ -16,3 +16,13 @@ def test_edad_el_mismo_dia_del_cumple():
 def test_edad_fecha_imposible():
     with pytest.raises(ValueError):
         edad(date(2024, 3, 15), date(1990, 3, 15))
+
+
+def test_cumple_proximo():
+    salida = cumple_proximo(date(1990, 3, 15), date(2024, 3, 16))
+    assert salida == date(2025, 3, 15)
+
+
+def test_cumple_proximo_del_29_de_febrero():
+    salida = cumple_proximo(date(1992, 2, 29), date(2025, 1, 1))
+    assert salida == date(2025, 3, 1)
