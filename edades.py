@@ -12,3 +12,13 @@ def edad(nacimiento, hoy=None):
     hoy = hoy or date.today()
     aun_no = (hoy.month, hoy.day) < (nacimiento.month, nacimiento.day)
     return hoy.year - nacimiento.year - aun_no
+
+
+def cumple_proximo(nacimiento, hoy=None):
+    """Da la fecha del siguiente cumpleanos, hoy incluido."""
+    hoy = hoy or date.today()
+    mes, dia = nacimiento.month, nacimiento.day
+    if (mes, dia) == (2, 29):
+        mes, dia = 3, 1
+    proximo = date(hoy.year, mes, dia)
+    return proximo if proximo >= hoy else date(hoy.year + 1, mes, dia)
