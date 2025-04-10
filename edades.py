@@ -16,6 +16,8 @@ def edad(nacimiento, hoy=None):
 
 def cumple_proximo(nacimiento, hoy=None):
     """Da la fecha del siguiente cumpleanos, hoy incluido."""
+    if not hasattr(nacimiento, "month"):
+        raise TypeError("nacimiento debe ser una fecha")
     hoy = hoy or date.today()
     mes, dia = nacimiento.month, nacimiento.day
     if (mes, dia) == (2, 29):
