@@ -26,3 +26,8 @@ def test_cumple_proximo():
 def test_cumple_proximo_del_29_de_febrero():
     salida = cumple_proximo(date(1992, 2, 29), date(2025, 1, 1))
     assert salida == date(2025, 3, 1)
+
+
+def test_cumple_proximo_tipo():
+    with pytest.raises(TypeError):
+        cumple_proximo("1990-03-15")
