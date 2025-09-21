@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 
-from edades import cumple_proximo, edad
+from edades import cumple_proximo, dias_para, edad
 
 
 def test_edad():
@@ -31,3 +31,11 @@ def test_cumple_proximo_del_29_de_febrero():
 def test_cumple_proximo_tipo():
     with pytest.raises(TypeError):
         cumple_proximo("1990-03-15")
+
+
+def test_dias_para():
+    assert dias_para(date(1990, 3, 15), date(2024, 3, 10)) == 5
+
+
+def test_dias_para_el_mismo_dia():
+    assert dias_para(date(1990, 3, 15), date(2024, 3, 15)) == 0
