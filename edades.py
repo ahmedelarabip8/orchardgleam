@@ -24,3 +24,9 @@ def cumple_proximo(nacimiento, hoy=None):
         mes, dia = 3, 1
     proximo = date(hoy.year, mes, dia)
     return proximo if proximo >= hoy else date(hoy.year + 1, mes, dia)
+
+
+def dias_para(nacimiento, hoy=None):
+    """Cuenta los dias que faltan para el siguiente cumpleanos."""
+    hoy = hoy or date.today()
+    return (cumple_proximo(nacimiento, hoy) - hoy).days
