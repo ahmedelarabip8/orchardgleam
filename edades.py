@@ -1,3 +1,5 @@
+"""Edades y cumpleanos con la fecha de hoy inyectable."""
+
 from datetime import date
 
 
