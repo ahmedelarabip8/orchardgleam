@@ -2,6 +2,8 @@
 
 from datetime import date
 
+__all__ = ["cumple_proximo", "dias_para", "edad"]
+
 
 GENERACIONES = ((1945, "silenciosa"), (1964, "baby boom"),
                 (1980, "X"), (1996, "millennial"), (2012, "Z"))
