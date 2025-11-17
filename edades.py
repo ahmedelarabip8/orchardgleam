@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import date
 
-__all__ = ["cumple_proximo", "dias_para", "edad"]
+__all__ = ["cumple_proximo", "dias_para", "edad", "generacion"]
 
 
 GENERACIONES = ((1945, "silenciosa"), (1964, "baby boom"),
@@ -36,3 +36,11 @@ def dias_para(nacimiento: date, hoy: date = None) -> int:
     """Cuenta los dias que faltan para el siguiente cumpleanos."""
     hoy = hoy or date.today()
     return (cumple_proximo(nacimiento, hoy) - hoy).days
+
+
+def generacion(nacimiento):
+    """Dice a que generacion pertenece el ano de nacimiento."""
+    for tope, nombre in GENERACIONES:
+        if nacimiento.year <= tope:
+            return nombre
+    return "alfa"
