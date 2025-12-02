@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 
-from edades import cumple_proximo, dias_para, edad
+from edades import GENERACIONES, cumple_proximo, dias_para, edad, generacion
 
 
 def test_edad():
@@ -39,3 +39,12 @@ def test_dias_para():
 
 def test_dias_para_el_mismo_dia():
     assert dias_para(date(1990, 3, 15), date(2024, 3, 15)) == 0
+
+
+def test_generacion():
+    assert generacion(date(1990, 1, 1)) == "millennial"
+
+
+def test_generacion_la_mas_nueva():
+    assert generacion(date(2020, 1, 1)) == "alfa"
+    assert generacion(date(1940, 1, 1)) == GENERACIONES[0][1]
