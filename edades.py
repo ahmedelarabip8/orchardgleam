@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import date
 
-__all__ = ["cumple_proximo", "dias_para", "edad", "generacion"]
+__all__ = ["cumple_proximo", "dias_para", "edad", "generacion", "tramos"]
 
 
 GENERACIONES = ((1945, "silenciosa"), (1964, "baby boom"),
@@ -44,3 +44,19 @@ def generacion(nacimiento):
         if nacimiento.year <= tope:
             return nombre
     return "alfa"
+
+
+def tramos(nacimientos, cortes=(18, 30, 45, 65), hoy=None):
+    """Cuenta cuantas personas caen en cada tramo de edad."""
+    hoy = hoy or date.today()
+    salida = {}
+    for nacimiento in nacimientos:
+        anos, previo = edad(nacimiento, hoy), 0
+        etiqueta = "%d+" % cortes[-1]
+        for corte in cortes:
+            if anos < corte:
+                etiqueta = "%d-%d" % (previo, corte - 1)
+                break
+            previo = corte
+        salida[etiqueta] = salida.get(etiqueta, 0) + 1
+    return salida
