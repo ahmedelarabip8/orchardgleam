@@ -2,7 +2,8 @@ from datetime import date
 
 import pytest
 
-from edades import GENERACIONES, cumple_proximo, dias_para, edad, generacion
+from edades import (GENERACIONES, cumple_proximo, dias_para, edad, generacion,
+                    tramos)
 
 
 def test_edad():
@@ -48,3 +49,13 @@ def test_generacion():
 def test_generacion_la_mas_nueva():
     assert generacion(date(2020, 1, 1)) == "alfa"
     assert generacion(date(1940, 1, 1)) == GENERACIONES[0][1]
+
+
+def test_tramos():
+    gente = [date(2010, 1, 1), date(1990, 1, 1)]
+    assert tramos(gente, hoy=date(2024, 1, 1)) == {"0-17": 1, "30-44": 1}
+
+
+def test_tramos_el_ultimo_es_abierto():
+    gente = [date(1940, 1, 1)]
+    assert tramos(gente, hoy=date(2024, 1, 1)) == {"65+": 1}
