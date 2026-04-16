@@ -38,7 +38,7 @@ def dias_para(nacimiento: date, hoy: date = None) -> int:
     return (cumple_proximo(nacimiento, hoy) - hoy).days
 
 
-def generacion(nacimiento):
+def generacion(nacimiento: date) -> str:
     """Dice a que generacion pertenece el ano de nacimiento."""
     for tope, nombre in GENERACIONES:
         if nacimiento.year <= tope:
@@ -46,7 +46,7 @@ def generacion(nacimiento):
     return "alfa"
 
 
-def tramos(nacimientos, cortes=(18, 30, 45, 65), hoy=None):
+def tramos(nacimientos, cortes=(18, 30, 45, 65), hoy: date = None) -> dict:
     """Cuenta cuantas personas caen en cada tramo de edad."""
     hoy = hoy or date.today()
     salida = {}
