@@ -19,3 +19,13 @@ edades.py  modulo principal
 tests/     tests con pytest
 docs/      notas de diseno
 ```
+
+## API
+
+| funcion | que devuelve |
+| --- | --- |
+| `edad(nacimiento, hoy)` | los anos cumplidos en la fecha dada |
+| `cumple_proximo(nacimiento, hoy)` | la fecha del siguiente cumpleanos, contando hoy |
+| `dias_para(nacimiento, hoy)` | los dias que faltan para el siguiente cumpleanos |
+| `generacion(nacimiento)` | el nombre de la generacion de ese ano de nacimiento |
+| `tramos(nacimientos, cortes, hoy)` | cuantas personas caen en cada tramo de edad |
