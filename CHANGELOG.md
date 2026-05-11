@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+- generacion(): el nombre de la generacion de ese ano de nacimiento
+- tramos(): cuantas personas caen en cada tramo de edad
+- Los tests corren en GitHub Actions
+
 ## 0.2.0
 
 - dias_para(): los dias que faltan para el siguiente cumpleanos
