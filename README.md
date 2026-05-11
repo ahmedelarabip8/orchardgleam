@@ -29,3 +29,11 @@ docs/      notas de diseno
 | `dias_para(nacimiento, hoy)` | los dias que faltan para el siguiente cumpleanos |
 | `generacion(nacimiento)` | el nombre de la generacion de ese ano de nacimiento |
 | `tramos(nacimientos, cortes, hoy)` | cuantas personas caen en cada tramo de edad |
+
+## Medir
+
+El banco de pruebas vive en `bench/` y se lanza como modulo, siempre desde la raiz del repo:
+
+```
+python -m bench.medir
+```
