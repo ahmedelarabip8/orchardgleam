@@ -1,5 +1,7 @@
 # orchardgleam
 
+![tests](https://github.com/ahmedelarabip8/orchardgleam/actions/workflows/tests.yml/badge.svg)
+
 Calcula edades, cumpleanos y tramos desde fechas de nacimiento.
 
 ## Uso
